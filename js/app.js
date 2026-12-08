@@ -33,7 +33,8 @@ function telaInicio() {
     .slice(0, 5);
 
   $tela.innerHTML = `
-    <h1 class="marca"><img src="icones/icone-192.png" alt=""><span>FAROL</span></h1>
+    <h1 class="marca"><img src="icones/icone-192.png" alt=""><span>FAROL</span><button class="engrenagem" id="ajustes" aria-label="Ajustes">⚙️</button></h1>
+    <div id="aviso-backup"></div>
     <div id="avisos-contas"></div>
     <div id="avisos"></div>
 
@@ -92,9 +93,11 @@ function telaInicio() {
     abrir("historico");
   });
 
+  document.getElementById("ajustes").onclick = () => abrir("ajustes");
   document.getElementById("novo-gasto").onclick = () => telaNovoGasto();
   document.getElementById("nova-entrada").onclick = telaNovaEntrada;
 
+  mostrarAvisoBackup();
   mostrarAvisosContas();
   mostrarSalariosPendentes();
 }
@@ -841,6 +844,7 @@ const TELAS = {
   caderneta: telaCaderneta,
   contas: telaContas,
   historico: telaHistorico,
+  ajustes: telaAjustes,
 };
 
 function abrir(nome) {
