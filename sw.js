@@ -4,7 +4,7 @@
 //  busca a versão nova no GitHub para a próxima abertura.
 // ============================================================
 
-const CACHE = "farol-v5";
+const CACHE = "farol-v6";
 
 const ARQUIVOS = [
   "./",

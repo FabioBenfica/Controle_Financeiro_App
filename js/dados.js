@@ -146,7 +146,7 @@ function lancarEntrada({ valor, descricao, data, tipo, fixa }) {
   });
 }
 
-// freq: "unica" | "quinzenal" (dias 15 e 30) | "mensal" (mesmo dia todo mês)
+// freq: "unica" | "quinzenal" (dias 1 e 15) | "mensal" (mesmo dia todo mês)
 function salvarEntrada({ valor, descricao, data, tipo, freq }) {
   if (freq !== "unica") {
     const f = { id: novoId(), valor, descricao, tipo, inicio: data, freq, ativo: true, respondidos: [] };
@@ -158,14 +158,23 @@ function salvarEntrada({ valor, descricao, data, tipo, freq }) {
   salvar();
 }
 
-// Dias de pagamento (15 e 30/último dia de fevereiro) depois de "inicio" até "fim"
+// A partir desta data o salário quinzenal cai nos dias 1 e 15 (antes: 15 e 30)
+const VIRADA_QUINZENAS = "2026-12-08";
+
+// Dias de pagamento depois de "inicio" até "fim":
+// até a virada, 15 e 30 (último dia em fevereiro); depois, 1 e 15
 function diasDePagamento(inicio, fim) {
   const dias = [];
   let [a, m] = inicio.split("-").map(Number);
   m -= 1;
   while (true) {
-    for (const d of [15, diaSegundoPagamento(a, m)]) {
-      const t = paraTexto(new Date(a, m, d));
+    const novos = [1, 15].map((d) => paraTexto(new Date(a, m, d)));
+    const antigos = [15, diaSegundoPagamento(a, m)].map((d) => paraTexto(new Date(a, m, d)));
+    const doMes = [...new Set([
+      ...antigos.filter((t) => t <= VIRADA_QUINZENAS),
+      ...novos.filter((t) => t > VIRADA_QUINZENAS),
+    ])].sort();
+    for (const t of doMes) {
       if (t > fim) return dias;
       if (t > inicio) dias.push(t);
     }

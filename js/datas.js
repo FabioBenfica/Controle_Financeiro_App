@@ -1,8 +1,7 @@
 // ============================================================
 //  DATAS E QUINZENAS
-//  Salário cai nos dias 15 e 30 (em fevereiro, no último dia).
-//  Quinzena A: dia 15 até o dia anterior ao 2º pagamento.
-//  Quinzena B: dia do 2º pagamento até o dia 14 do mês seguinte.
+//  1ª quinzena: dia 1 ao dia 14. 2ª quinzena: dia 15 ao último dia do mês.
+//  Salário fixo quinzenal: dias 1 e 15 (até 08/12/2026 eram 15 e 30).
 //  Datas são guardadas como texto "AAAA-MM-DD".
 // ============================================================
 
@@ -51,20 +50,15 @@ function dataCompleta(texto) {
   return `${d}/${m}/${a}`;
 }
 
-// Retorna { inicio, fim } da quinzena que contém a data (textos AAAA-MM-DD)
+// Retorna { inicio, fim } da quinzena que contém a data (textos AAAA-MM-DD):
+// dia 1 a 14, ou dia 15 ao último dia do mês
 function quinzenaDe(texto) {
   const d = deTexto(texto);
-  const ano = d.getFullYear(), mes = d.getMonth(), dia = d.getDate();
-  const pag2 = diaSegundoPagamento(ano, mes);
-
-  if (dia >= pag2) {
-    return { inicio: paraTexto(new Date(ano, mes, pag2)), fim: paraTexto(new Date(ano, mes + 1, 14)) };
+  const ano = d.getFullYear(), mes = d.getMonth();
+  if (d.getDate() < 15) {
+    return { inicio: paraTexto(new Date(ano, mes, 1)), fim: paraTexto(new Date(ano, mes, 14)) };
   }
-  if (dia >= 15) {
-    return { inicio: paraTexto(new Date(ano, mes, 15)), fim: paraTexto(new Date(ano, mes, pag2 - 1)) };
-  }
-  const pag2Anterior = diaSegundoPagamento(ano, mes - 1 < 0 ? 11 : mes - 1);
-  return { inicio: paraTexto(new Date(ano, mes - 1, pag2Anterior)), fim: paraTexto(new Date(ano, mes, 14)) };
+  return { inicio: paraTexto(new Date(ano, mes, 15)), fim: paraTexto(new Date(ano, mes, ultimoDiaDoMes(ano, mes))) };
 }
 
 function quinzenaAnterior(q) { return quinzenaDe(somarDias(q.inicio, -1)); }

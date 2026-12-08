@@ -180,7 +180,7 @@ function telaNovaEntrada() {
       <div class="campo">Repetição
         <div class="chips" id="freqs">
           <button type="button" class="chip ativo" data-freq="unica">Única</button>
-          <button type="button" class="chip" data-freq="quinzenal">Quinzenal (15 e 30)</button>
+          <button type="button" class="chip" data-freq="quinzenal">Quinzenal (1 e 15)</button>
           <button type="button" class="chip" data-freq="mensal">🔁 Mensal</button>
         </div>
         <div class="detalhe" id="detalhe-freq" hidden></div>
@@ -199,7 +199,7 @@ function telaNovaEntrada() {
     $d.hidden = freq === "unica";
     const dia = $data.value ? Number($data.value.slice(8)) : "?";
     $d.textContent = freq === "quinzenal"
-      ? "Repete nos dias 15 e 30. Aparece prevista ⏳ e, no dia, o app pergunta se entrou."
+      ? "Repete nos dias 1 e 15. Aparece prevista ⏳ e, no dia, o app pergunta se entrou."
       : `🔁 Repete todo dia ${dia}. Aparece prevista ⏳ e, no dia, o app pergunta se entrou.`;
   }
   document.getElementById("freqs").addEventListener("click", (e) => {
@@ -229,7 +229,7 @@ function telaNovaEntrada() {
     abrir("inicio");
     avisoRapido({
       unica: "Entrada salva",
-      quinzenal: "Entrada quinzenal salva: dias 15 e 30",
+      quinzenal: "Entrada quinzenal salva: dias 1 e 15",
       mensal: `Entrada mensal salva: todo dia ${Number(data.slice(8))}`,
     }[freq]);
   };
@@ -385,7 +385,7 @@ function painelEntradaPrevista(l, aoTerminar) {
   const cabecalho = `
     <h3>${nomeLancamento(l)} ⏳</h3>
     <p class="entrada"><strong>${reais(f.valor)}</strong></p>
-    <p class="suave">Prevista para ${dataCompleta(data)} · ${f.freq === "mensal" ? "mensal" : "quinzenal (15 e 30)"}</p>`;
+    <p class="suave">Prevista para ${dataCompleta(data)} · ${f.freq === "mensal" ? "mensal" : "quinzenal (1 e 15)"}</p>`;
 
   // Valor: confirmar quanto entrou, ou alterar o valor da entrada fixa
   function pedirValor(titulo, explicacao, aoSalvar) {
